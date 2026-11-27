@@ -14,7 +14,7 @@ export const projects = [
     title: "AI Cold Email Generator",
     tagline: "MERN + Groq AI",
     description:
-      "A full-stack AI app that writes personalised cold emails using the Groq AI API, with JWT auth, email history and REST APIs.",
+      "A full-stack AI app that writes personalized cold emails using the Groq AI API, with JWT auth, email history and REST APIs.",
     tech: ["React", "Node.js", "Express", "MongoDB", "Groq AI", "JWT"],
     github: "",
     live: "",

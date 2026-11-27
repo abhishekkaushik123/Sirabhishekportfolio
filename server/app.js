@@ -71,26 +71,6 @@ app.get("/api/hello", (req, res) => {
   res.json({ message: "My first API!" });
 });
 
-// TEMPORARY: shows whether the database setting arrived, without showing its value. Remove after Stage 6.
-app.get("/api/health", async (req, res) => {
-  const report = {
-    databaseUrlSet: Boolean(process.env.DATABASE_URL),
-    usesPooler: process.env.DATABASE_URL?.includes("-pooler") ?? false,
-    environment: process.env.VERCEL_ENV ?? "local",
-    branch: process.env.VERCEL_GIT_COMMIT_REF ?? null,
-    commit: process.env.VERCEL_GIT_COMMIT_SHA?.slice(0, 7) ?? null,
-  };
-
-  try {
-    await pool.query("SELECT 1");
-    report.database = "connected";
-  } catch (error) {
-    report.database = error.code ?? error.message.slice(0, 80);
-  }
-
-  res.json(report);
-});
-
 // Any error a route throws ends up here. Log the details, but never show them to visitors.
 app.use((error, req, res, next) => {
   console.error(error);

@@ -17,7 +17,7 @@ export const skillGenres = [
   {
     id: "databases",
     name: "Databases",
-    skills: ["MongoDB", "MySQL"],
+    skills: ["MongoDB", "MySQL", "PostgreSQL"],
   },
   {
     id: "data-ml",
@@ -37,6 +37,6 @@ export const skillGenres = [
   {
     id: "learning",
     name: "Now Learning",
-    skills: ["System Design", "PostgreSQL", "GSAP", "Three.js"],
+    skills: ["System Design", "GSAP", "Three.js"],
   },
 ];
