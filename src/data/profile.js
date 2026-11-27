@@ -3,7 +3,7 @@ export const profile = {
   lastName: "Kaushik",
   originLabel: "A Kaushik Original",
   seriesLabel: "The Series",
-  role: "Full-Stack Developer • MERN • AI/ML",
+  role: "Software Engineer • Full-Stack • AI/ML",
   pills: ["1 Yr Industry Experience", "M.Tech @ NIT Jalandhar", "6 Projects", "GATE 93.2 %ile"],
   tagline: "Think Deep. Code Smart. Build Impact.",
   email: "abhishekkaushik000111@gmail.com",
