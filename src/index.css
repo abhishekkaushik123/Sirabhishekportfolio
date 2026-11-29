@@ -11,3 +11,14 @@
   --font-sans: "Inter Variable", sans-serif;
   --font-serif: "Instrument Serif", serif;
 }
+
+
+/* Keep room for the scrollbar, so hiding it doesn't make the page jump. */
+html {
+  scrollbar-gutter: stable;
+}
+
+/* Stop the page scrolling behind an open project window. */
+html:has(dialog[open]) {
+  overflow: hidden;
+}
