@@ -38,4 +38,14 @@ export const projects = [
     github: "",
     live: "",
   },
+  {
+    id: "house-price-predictor",
+    title: "House Price Predictor",
+    tagline: "Machine Learning",
+    description:
+      "A machine learning model with a simple web interface that estimates house prices, so users can check a property's value without visiting it.",
+    tech: ["Machine Learning"],
+    github: "",
+    live: "",
+  },
 ];

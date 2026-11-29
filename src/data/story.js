@@ -26,7 +26,7 @@ export const scenes = [
 
 export const stats = [
   { id: "industry", value: "1 yr", label: "Industry experience" },
-  { id: "originals", value: "6", label: "Projects" },
+  { id: "originals", value: "{projects}", label: "Projects" },
   { id: "gate", value: "93.2", label: "GATE percentile" },
   { id: "degrees", value: "2", label: "Degrees (1 in progress)" },
 ];

@@ -1,37 +1,42 @@
 import { useEffect, useState } from "react";
 import { projects as backupProjects } from "../data/projects";
 
+// Several sections use the projects, but they're only fetched once per page visit.
+let request;
+
+function fetchProjects() {
+  request ??= fetch("/api/projects", { signal: AbortSignal.timeout(8000) }).then((response) => {
+    if (!response.ok) throw new Error(`API error ${response.status}`);
+    return response.json();
+  });
+  return request;
+}
+
 // Show the backup projects straight away, then swap in the database's if they differ.
 export function useProjects() {
   const [projects, setProjects] = useState(backupProjects);
 
   useEffect(() => {
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 8000);
+    let active = true;
 
-    async function loadProjects() {
-      try {
-        const response = await fetch("/api/projects", { signal: controller.signal });
-        if (!response.ok) throw new Error(`API error ${response.status}`);
-
-        const data = await response.json();
-        setProjects((current) =>
-          JSON.stringify(current) === JSON.stringify(data) ? current : data,
-        );
-      } catch {
+    fetchProjects()
+      .then((data) => {
+        if (!active) return;
+        setProjects((current) => (JSON.stringify(current) === JSON.stringify(data) ? current : data));
+      })
+      .catch(() => {
         // API offline or too slow: the visitor simply keeps seeing the backup projects.
-      } finally {
-        clearTimeout(timer);
-      }
-    }
-
-    loadProjects();
+      });
 
     return () => {
-      clearTimeout(timer);
-      controller.abort();
+      active = false;
     };
   }, []);
 
   return projects;
+}
+
+// Swap "{projects}" in a piece of text for the real number of projects.
+export function withProjectCount(text, projects) {
+  return text.replace("{projects}", projects.length);
 }

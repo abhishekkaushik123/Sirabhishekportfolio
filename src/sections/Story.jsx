@@ -5,11 +5,13 @@ import { useGSAP } from "@gsap/react";
 import SectionTitle from "../components/SectionTitle";
 import { scenes, stats } from "../data/story";
 import { profile } from "../data/profile";
+import { useProjects, withProjectCount } from "../hooks/useProjects";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 export default function Story() {
   const container = useRef(null);
+  const projects = useProjects();
 
   useGSAP(
     () => {
@@ -64,7 +66,9 @@ export default function Story() {
         <aside className="story-stats grid grid-cols-2 gap-4 self-start">
           {stats.map((stat) => (
             <div key={stat.id} className="story-stat rounded-xl bg-surface p-5">
-              <p className="font-display text-5xl leading-none text-accent">{stat.value}</p>
+              <p className="font-display text-5xl leading-none text-accent">
+                {withProjectCount(stat.value, projects)}
+              </p>
               <p className="mt-2 text-xs uppercase tracking-[0.2em] text-muted">{stat.label}</p>
             </div>
           ))}

@@ -229,4 +229,5 @@ my_Project/
 31. ~~Admin panel Stage 6: Express app in server/app.js, served on Vercel by api/index.js via vercel.json rewrites; Neon pooled connection; same-origin cookie; generic 500 handler. Fix: DATABASE_URL had to include Preview. Content polished for HR; title is Software Engineer~~ ✅
 32. LinkedIn preview: public/og-image.png (1200x630) + Open Graph tags in index.html (needs push)
 33. Project details pop-up (ProjectModal with <dialog>): click a poster for details, GitHub/live buttons, or "Live soon!" (ready to add)
-34. **Next: Admin panel Stage 7** Manage skills, journey, awards and About from /admin; Stage 8 contact form
+34. Project counts are automatic: "{projects}" in profile.js and story.js is replaced with the live number; projects fetched once per page and shared
+35. **Next: Admin panel Stage 7** Manage skills, journey, awards and About from /admin; Stage 8 contact form

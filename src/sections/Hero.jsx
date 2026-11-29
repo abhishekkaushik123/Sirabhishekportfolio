@@ -2,11 +2,13 @@ import { useRef } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { profile } from "../data/profile";
+import { useProjects, withProjectCount } from "../hooks/useProjects";
 
 gsap.registerPlugin(useGSAP);
 
 export default function Hero() {
   const container = useRef(null);
+  const projects = useProjects();
 
   useGSAP(
     () => {
@@ -76,7 +78,7 @@ export default function Hero() {
                 key={pill}
                 className="hero-pill rounded-full border border-white/10 px-3 py-1 text-xs"
               >
-                {pill}
+                {withProjectCount(pill, projects)}
               </li>
             ))}
           </ul>
