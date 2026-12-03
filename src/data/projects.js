@@ -24,10 +24,10 @@ export const projects = [
     title: "Precision Irrigation Intelligence",
     tagline: "Machine Learning",
     description:
-      "An ML system that predicts crop water needs (Low / Medium / High) from agricultural and climate data, trained on ~630K records.",
-    tech: ["Python", "Pandas", "XGBoost", "CatBoost", "SMOTE"],
-    github: "",
-    live: "",
+      "Predicts whether a field needs Low, Medium or High irrigation. I compared nine models on 630,000 synthetic Kaggle records, and the released CatBoost model scores 0.971 macro F1 on unseen data. Includes a web app, a JSON API and 79 automated tests.",
+    tech: ["Python", "CatBoost", "XGBoost", "LightGBM", "scikit-learn", "Pandas", "Flask", "Docker"],
+    github: "https://github.com/abhishekkaushik123/irrigation-advisor",
+    live: "https://irrigation-advisor.onrender.com",
   },
   {
     id: "student-tracker",

@@ -119,7 +119,7 @@ export default function Originals() {
                     <h3 className="mt-2 font-display text-4xl md:text-5xl">
                       {project.title}
                     </h3>
-                    <p className="mt-3 text-sm text-muted">
+                    <p className="mt-3 line-clamp-3 text-sm text-muted">
                       {project.description}
                     </p>
                     <p className="mt-4 text-xs text-muted">
